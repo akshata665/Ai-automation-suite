@@ -1,0 +1,14 @@
+services:
+  imperion-automation:
+    build: .
+    ports:
+      - "8010:8010"
+    env_file:
+      - .env
+    volumes:
+      - imperion_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  imperion_data:
+

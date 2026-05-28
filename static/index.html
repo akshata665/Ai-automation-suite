@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Imperion AI Automation Suite</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <section id="authView" class="auth-view">
+      <form id="loginForm" class="login-panel">
+        <div class="brand-row">
+          <span class="logo">IA</span>
+          <div>
+            <h1>Imperion AI Automation Suite</h1>
+            <p>Client-ready CRM, workflow, integration, and notification automation.</p>
+          </div>
+        </div>
+        <label>Email<input id="loginEmail" type="email" value="admin@imperion.local" /></label>
+        <label>Password<input id="loginPassword" type="password" value="admin12345" /></label>
+        <button class="primary-btn" type="submit">Sign in</button>
+        <p id="authError" class="error-text"></p>
+      </form>
+    </section>
+
+    <section id="appView" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand-row compact">
+          <span class="logo small">IA</span>
+          <div>
+            <strong>Imperion Suite</strong>
+            <span id="userLabel">Admin</span>
+          </div>
+        </div>
+        <nav>
+          <button class="nav-btn active" data-panel="overviewPanel">Overview</button>
+          <button class="nav-btn" data-panel="workspacePanel">Client Settings</button>
+          <button class="nav-btn" data-panel="builderPanel">Workflow Builder</button>
+          <button class="nav-btn" data-panel="leadsPanel">Leads</button>
+          <button class="nav-btn" data-panel="integrationsPanel">Integrations</button>
+          <button class="nav-btn" data-panel="queuePanel">Queue</button>
+          <button class="nav-btn" data-panel="runsPanel">Runs</button>
+          <button class="nav-btn" data-panel="auditPanel">Audit</button>
+        </nav>
+        <button id="logoutBtn" class="ghost-btn">Sign out</button>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h2 id="pageTitle">Overview</h2>
+            <p id="healthLabel">Checking platform health...</p>
+          </div>
+          <div class="top-actions">
+            <select id="workspaceSelect"></select>
+            <button id="refreshBtn" class="secondary-btn">Refresh</button>
+          </div>
+        </header>
+
+        <section id="overviewPanel" class="panel active">
+          <div id="metricGrid" class="metric-grid"></div>
+          <div class="split">
+            <section class="surface">
+              <div class="section-head"><h3>Lead Status</h3><span id="avgResponse"></span></div>
+              <div id="leadChart" class="bar-list"></div>
+            </section>
+            <section class="surface">
+              <div class="section-head"><h3>Integration Health</h3><span id="aiUsage"></span></div>
+              <div id="integrationHealth" class="compact-list"></div>
+            </section>
+          </div>
+          <section class="surface">
+            <div class="section-head"><h3>Workflow Runs</h3><span>latest execution activity</span></div>
+            <div id="overviewRuns" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section id="workspacePanel" class="panel">
+          <section class="surface">
+            <div class="section-head"><h3>Client Workspace</h3><span>separate settings and dashboards per customer</span></div>
+            <div id="workspaceInfo" class="info-grid"></div>
+            <form id="settingsForm" class="settings-grid">
+              <label>Brand Name<input id="brandName" /></label>
+              <label>Notification Email<input id="notificationEmail" /></label>
+              <label>Webhook URL<input id="webhookUrl" placeholder="https://example.com/webhook" /></label>
+              <label>Slack Webhook<input id="slackUrl" placeholder="https://hooks.slack.com/..." /></label>
+              <button class="primary-btn" type="submit">Save Settings</button>
+            </form>
+          </section>
+        </section>
+
+        <section id="builderPanel" class="panel">
+          <div class="split">
+            <section class="surface">
+              <div class="section-head"><h3>Create Workflow</h3><span>trigger, condition, actions, follow-up</span></div>
+              <form id="workflowForm" class="builder-form">
+                <label>Name<input id="workflowName" value="Hot Lead Omni Sync" /></label>
+                <label>Description<input id="workflowDescription" value="Sync hot leads to CRM, Sheets, email, WhatsApp, and handoff." /></label>
+                <label>Trigger
+                  <select id="workflowTrigger">
+                    <option value="lead_created">Lead Created</option>
+                    <option value="manual">Manual</option>
+                    <option value="any">Any Trigger</option>
+                  </select>
+                </label>
+                <label>Minimum Lead Score<input id="minimumScore" type="number" min="0" max="100" value="45" /></label>
+                <div class="check-grid">
+                  <label><input type="checkbox" value="crm.upsert_lead" checked /> CRM Sync</label>
+                  <label><input type="checkbox" value="sheets.append_row" checked /> Sheets Row</label>
+                  <label><input type="checkbox" value="gmail.send_email" checked /> Gmail Follow-up</label>
+                  <label><input type="checkbox" value="whatsapp.send_message" checked /> WhatsApp Alert</label>
+                  <label><input type="checkbox" value="calendar.create_event" /> Calendar Event</label>
+                  <label><input type="checkbox" value="slack.alert" /> Slack Alert</label>
+                  <label><input type="checkbox" value="webhook.post" /> Webhook POST</label>
+                  <label><input type="checkbox" value="human_handoff.create_task" checked /> Human Handoff</label>
+                </div>
+                <button class="primary-btn" type="submit">Create Workflow</button>
+              </form>
+            </section>
+
+            <section class="surface">
+              <div class="section-head"><h3>AI Assisted Builder</h3><span>Groq optional</span></div>
+              <form id="aiWorkflowForm" class="ai-form">
+                <textarea id="aiPrompt" rows="6">Create an automation for urgent demo leads. If lead score is above 70, sync to CRM and Sheets, send a Gmail follow-up, alert WhatsApp, and create a human handoff task.</textarea>
+                <button class="secondary-btn" type="submit">Generate with AI</button>
+              </form>
+              <div id="workflowList" class="compact-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="leadsPanel" class="panel">
+          <section class="surface">
+            <div class="section-head"><h3>Lead Capture</h3><span>manual form and webhook simulator</span></div>
+            <form id="leadForm" class="lead-form">
+              <input id="leadName" placeholder="Name" value="Riya Sharma" />
+              <input id="leadEmail" placeholder="Email" value="riya@example.com" />
+              <input id="leadPhone" placeholder="Phone" value="+919876543210" />
+              <input id="leadCompany" placeholder="Company" value="Bright Retail" />
+              <input id="leadBudget" placeholder="Budget" value="₹60,000" />
+              <input id="leadTimeline" placeholder="Timeline" value="ASAP demo next week" />
+              <button class="primary-btn" type="submit">Capture Lead</button>
+              <button id="simulateWebhookBtn" class="secondary-btn" type="button">Simulate Webhook Lead</button>
+            </form>
+            <div id="leadTable" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section id="integrationsPanel" class="panel">
+          <section class="surface">
+            <div class="section-head"><h3>Integration Layer</h3><span>real adapters with sandbox fallback</span></div>
+            <div id="integrationGrid" class="integration-grid"></div>
+          </section>
+          <section class="surface">
+            <div class="section-head"><h3>Integration Events</h3><span>delivery history and failures</span></div>
+            <div id="integrationEvents" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section id="queuePanel" class="panel">
+          <section class="surface">
+            <div class="section-head"><h3>Queue and Retries</h3><button id="processQueueBtn" class="secondary-btn">Process Due Jobs</button></div>
+            <div id="queueTable" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section id="runsPanel" class="panel">
+          <section class="surface">
+            <div class="section-head"><h3>Workflow Runs</h3><span>step-by-step execution</span></div>
+            <div id="runsTable" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section id="auditPanel" class="panel">
+          <section class="surface">
+            <div class="section-head"><h3>Audit and Trigger History</h3><span>monitoring, rollback, and observability</span></div>
+            <div id="triggerHistory" class="compact-list"></div>
+            <div id="auditLog" class="compact-list"></div>
+          </section>
+        </section>
+      </main>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

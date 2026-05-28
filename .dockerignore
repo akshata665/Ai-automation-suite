@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/
+demo_video/
+*.zip
+.env
+.git/
+
